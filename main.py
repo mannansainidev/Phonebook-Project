@@ -1,5 +1,6 @@
 from helper.search import binary_search_contact
 import time
+import json
 # Dictionary for Data in Memory {Name: Number}
 Data = {}
 
@@ -27,6 +28,13 @@ def display_data():
             print(f"- {name}: {number}")
 
 # main Logic for Phonebook Application
+
+try:
+    with open("data.json", "r") as f:
+        Data = json.load(f)
+except (FileNotFoundError, json.JSONDecodeError):
+    Data = {}
+
 if __name__ == "__main__":
     while True:
         print("\n--- Phonebook ---")
@@ -34,7 +42,7 @@ if __name__ == "__main__":
         print("2. Remove Contact")
         print("3. Display Contacts")
         print("4. Search")
-        
+        print("E. Exit")
         choice = input("Enter your choice (1-4): ")
         
         if choice == '1':
@@ -48,6 +56,10 @@ if __name__ == "__main__":
             display_data()
         elif choice == '4':
             print(binary_search_contact(input("Enter Name To search: "),Data))
+        elif choice == 'E' or 'e':
+            with open("data.json","w") as f:
+                json.dump(Data)
+            break
         else:
             print(". . . . . . . . . . . . . . . . . . . . . . . . . ..  . . . . .")
             print("Invalid choice. Please try again.!")
