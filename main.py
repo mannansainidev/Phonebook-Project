@@ -1,5 +1,5 @@
 from helper.search import binary_search_contact
-
+import time
 # Dictionary for Data in Memory {Name: Number}
 Data = {}
 
@@ -49,4 +49,7 @@ if __name__ == "__main__":
         elif choice == '4':
             print(binary_search_contact(input("Enter Name To search: "),Data))
         else:
-            print("Invalid choice. Please try again.")
+            print(". . . . . . . . . . . . . . . . . . . . . . . . . ..  . . . . .")
+            print("Invalid choice. Please try again.!")
+            print(". . . . . . . . . . . . . . . . . . . . . . . . . ..  . . . . .")
+            time.sleep(2) # for effect

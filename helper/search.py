@@ -1,7 +1,7 @@
-# This file contains the search function for the phonebook.
+# This file contains the search function for the phonebook
 def binary_search_contact(target_name, Data):
     sorted_names = sorted(Data.keys())
-
+    # Binary Search Algorithm
     low = 0
     high = len(sorted_names) - 1
 
@@ -10,10 +10,11 @@ def binary_search_contact(target_name, Data):
         guess = sorted_names[mid]
         
         if guess.lower() == target_name.lower():
-            return guess  # Found the actual key
+            phone_number = Data[guess]
+            return f"{guess}: {phone_number}"
         
         if guess.lower() > target_name.lower():
             high = mid - 1
         else:
             low = mid + 1
-    return None
+    return None # Not found
